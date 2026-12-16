@@ -1,0 +1,182 @@
+/* Landing page only. The support and privacy pages keep using style.css. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #15181d;
+  --muted: #5a6170;
+  --line: #dfe3ea;
+  --accent: #2f9e44;
+  --radius: 22px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 8px 24px rgb(16 24 40 / 6%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014;
+    --surface: #171a20;
+    --text: #eef0f4;
+    --muted: #a3aab8;
+    --line: #2a2f38;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:focus-visible, .badge:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -48px;
+  background: var(--surface); color: var(--text);
+  padding: 8px 14px; border-radius: 8px; z-index: 10;
+}
+.skip:focus { top: 12px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header { padding-block: 56px 24px; }
+.site-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.site-header .lede { color: var(--muted); font-size: 1.15rem; max-width: 40ch; margin: 0; }
+.app-nav { margin-top: 24px; }
+.app-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.app-nav a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+}
+.app-nav a:hover { border-color: var(--muted); }
+.app-nav img { width: 28px; height: 28px; border-radius: 7px; }
+
+/* App cards */
+.apps { display: grid; gap: 28px; padding: 16px 0 24px; }
+.app {
+  --accent: #2f9e44;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 4vw, 36px);
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  scroll-margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.app::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent);
+}
+@media (min-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+}
+
+.app-head { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.app-icon {
+  width: 72px; height: 72px; flex: none;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+  background: var(--accent);
+}
+.app-icon.mark {
+  display: grid; place-items: center;
+  color: #fff; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.02em;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000));
+}
+.app h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.app .platform { color: var(--muted); font-size: 0.9rem; margin: 2px 0 0; }
+.pitch { font-size: 1.1rem; margin: 0 0 14px; }
+
+.features { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.features li { position: relative; padding-left: 26px; }
+.features li::before {
+  content: ""; position: absolute; left: 4px; top: 0.6em;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 6px 16px 6px 12px;
+  border-radius: 12px;
+  background: #000; color: #fff; text-decoration: none;
+  border: 1px solid #3a3a3a;
+  line-height: 1.15;
+}
+.badge small { display: block; font-size: 0.7rem; opacity: 0.8; letter-spacing: 0.02em; }
+.badge strong { display: block; font-size: 1.05rem; font-weight: 600; }
+.badge svg { width: 22px; height: 22px; flex: none; }
+.badge.soon { background: transparent; color: var(--text); border: 1.5px dashed var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.links a { font-weight: 600; }
+
+/* Screenshot frames. A real screenshot replaces the icon inside .screen. */
+.shots { display: flex; justify-content: center; gap: 18px; margin: 0; }
+.shot { margin: 0; flex: 0 1 220px; }
+.shot:nth-child(2) { transform: translateY(24px); }
+.screen {
+  aspect-ratio: 1206 / 2622;
+  border-radius: 28px;
+  border: 6px solid color-mix(in srgb, var(--text) 85%, transparent);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+    color-mix(in srgb, var(--accent) 10%, var(--surface));
+  display: grid; place-items: center;
+}
+.screen img.full { width: 100%; height: 100%; object-fit: cover; }
+.screen img.placeholder { width: 46%; height: auto; aspect-ratio: 1; border-radius: 22.5%; }
+.screen .mark { width: 46%; height: auto; aspect-ratio: 1; font-size: 2.4rem; }
+.shot figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 10px; }
+@media (max-width: 480px) {
+  .shot { flex-basis: 46%; }
+  .shot:nth-child(2) { transform: translateY(16px); }
+  .screen { border-radius: 20px; border-width: 4px; }
+}
+
+/* Lift Log support kept on this page: https://alexhchen.github.io/sigmatific/ is its App Store support URL. */
+.support {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 36px);
+  margin: 16px 0 24px;
+  max-width: 760px;
+  scroll-margin-top: 16px;
+}
+.support h2 { margin: 0 0 4px; font-size: 1.5rem; }
+.support h3 { font-size: 1.15rem; margin: 1.8rem 0 0.4rem; }
+.support h4 { font-size: 1.02rem; margin: 1.3rem 0 0.25rem; }
+.support p { margin: 0.4rem 0; }
+.support .lede { color: var(--muted); margin: 0; }
+
+.site-footer {
+  color: var(--muted); font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-block: 24px 48px; margin-top: 24px;
+}
+.site-footer p { margin: 0.3rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
